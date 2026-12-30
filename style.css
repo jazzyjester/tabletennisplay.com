@@ -1,0 +1,64 @@
+/* tabletennisplay.com's documents; the home page has home.css. Warm paper and ball orange, like the app; follows the phone's
+   light or dark setting. Logical properties throughout so Hebrew and English share it. */
+
+:root {
+  --paper: oklch(98.4% 0.008 70);
+  --ink: oklch(24% 0.02 50);
+  --muted: oklch(48% 0.025 55);
+  --rule: oklch(90% 0.015 65);
+  --accent: oklch(52% 0.16 42);     /* the app's AccentColor, #B33F08 */
+  --ball-hi: oklch(81% 0.15 70);    /* the icon's field, #FFB245 */
+  --ball-lo: oklch(64% 0.2 42);     /* to #EE560C */
+  --wash: oklch(95% 0.035 65);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Arial Hebrew", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: oklch(19% 0.012 50);
+    --ink: oklch(94% 0.01 70);
+    --muted: oklch(72% 0.02 60);
+    --rule: oklch(30% 0.015 50);
+    --accent: oklch(78% 0.13 58);   /* the dark AccentColor, #FDA258 */
+    --wash: oklch(24% 0.025 50);
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; width: 100%; max-width: 44rem; margin-inline: auto; padding: 1rem 1.25rem 4rem; }
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+.bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  max-width: 44rem; width: 100%; margin-inline: auto; padding: 1rem 1.25rem;
+}
+.brand { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); text-decoration: none; font-weight: 650; letter-spacing: -0.01em; }
+.brand img { border-radius: 22.5%; }
+.lang { font-size: 0.95rem; color: var(--muted); text-decoration: none; padding: 0.35rem 0.75rem; border: 1px solid var(--rule); border-radius: 999px; }
+.lang:hover { color: var(--ink); border-color: var(--muted); }
+
+/* Documents */
+article { max-width: 68ch; }
+article h1 { font-size: clamp(1.9rem, 6vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.15; margin: 1.5rem 0 0.5rem; }
+article h1 + p { color: var(--muted); }
+article h2 { font-size: 1.2rem; margin: 2.25rem 0 0.4rem; letter-spacing: -0.01em; }
+article p, article li { font-size: 1.05rem; }
+article ul { padding-inline-start: 1.25rem; }
+article li { margin-block: 0.35rem; }
+article li::marker { color: var(--accent); }
+
+footer { border-top: 1px solid var(--rule); padding: 1.5rem 1.25rem 2.5rem; }
+footer nav, footer p { max-width: 44rem; margin-inline: auto; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+footer nav a { color: var(--ink); text-decoration: none; }
+footer nav a[aria-current] { color: var(--accent); font-weight: 600; }
+footer p { color: var(--muted); font-size: 0.9rem; margin-top: 1rem; }
+footer p a { color: inherit; }
+
+a[href^="mailto"] { unicode-bidi: isolate; direction: ltr; }
